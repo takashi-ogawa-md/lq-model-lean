@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "lq-model-lean: Machine-checked proofs on the arithmetic of the linear-quadratic model in radiotherapy"
+abstract: >-
+  Lean 4 (Mathlib) proofs of the arithmetic of the linear-quadratic (LQ) model used in
+  radiotherapy: the relations between the biologically effective dose BED = D(1 + d/x), the
+  equivalent dose in 2-Gy fractions EQD2, the total dose D, the dose per fraction d and the
+  alpha/beta ratio x > 0. For a positive total dose, EQD2 strictly decreases with alpha/beta
+  exactly when d > 2 Gy, strictly increases exactly when d < 2 Gy, and does not depend on
+  alpha/beta exactly when d = 2 Gy; hence, when alpha/beta is only known to lie in an interval
+  [a, b] with 0 < a <= b and the total dose D >= 0, a constraint EQD2 <= L (or EQD2 >= L) holds for every alpha/beta in the
+  interval if and only if it holds at one end point, determined by the dose per fraction (an
+  upper and a lower limit use opposite end points; for d = 2 Gy or D = 0 either end point can be
+  used). The same is proved for summed EQD2 of several courses, where the direction is set by
+  the sign of the sum of D_i(2 - d_i); with recovery factors r_i (held fixed when alpha/beta
+  varies) the recovery-adjusted residual sum of (1 - r_i)EQD2_i is again a summed EQD2, of the
+  doses (1 - r_i)D_i, so its direction is set by the sign of the sum of (1 - r_i)D_i(2 - d_i),
+  which can differ from that of the sum of D_i(2 - d_i) (a remark, not a formalized statement). Further results: conversion between
+  doses per fraction with one alpha/beta ratio, and a counterexample with two different ratios;
+  for n > 0 fractions and an EQD2 limit L >= 0, the unique nonnegative dose per fraction at which
+  EQD2 equals L (a dose per fraction d >= 0 meets EQD2 <= L if and only if it is at most this value), and its
+  dependence on alpha/beta (rising if L > 2n, falling if 0 < L < 2n, independent of alpha/beta
+  if L = 0 or L = 2n); convexity (for d >= 2 Gy) or concavity (for d <= 2 Gy) of EQD2 in
+  alpha/beta for a nonnegative total dose, and the resulting Jensen inequalities for an
+  uncertain alpha/beta given as finitely many positive values with nonnegative weights summing
+  to 1; the exact, one-sided error (never an overestimate) of using the mean dose per fraction for uneven fractions, of
+  summing the physical doses and numbers of fractions (n_i >= 0, with a positive sum) of several
+  courses and converting the sum, with the same alpha/beta, as one course of equal fractions (total dose / total number of fractions), and of converting
+  the mean dose over voxels instead of averaging the voxel EQD2 values with the same nonnegative weights summing to 1
+  (all voxels share the same number n > 0 of fractions and the same alpha/beta, and each voxel
+  receives equal fractions); the organ-at-risk BED under hypofractionation with a fixed positive tumour
+  BED, the organ receiving the same positive fraction delta of the tumour dose in every fraction,
+  which, with tumour and organ alpha/beta ratios x_T > 0 and x_O > 0, strictly decreases with
+  the tumour dose per fraction d >= 0 exactly when delta x_T < x_O;
+  the hotspot BED of two schedules, evaluated with the same alpha/beta and
+  the same positive hotspot dose factor, compared through an explicit threshold for that factor (when
+  D_2 d_2 < D_1 d_1, schedule 1 gives the larger hotspot BED exactly when the factor exceeds the
+  threshold); and the alpha/beta ratio back-calculated from two schedules taken as iso-effective,
+  (D_2 d_2 - D_1 d_1)/(D_1 - D_2) for D_1 != D_2 (some positive alpha/beta makes them
+  iso-effective exactly when this value is positive; for D_1 = D_2 the data do not determine it),
+  with the exact change caused by an error e in the total dose D_1 (with d_1 unchanged, as long as
+  D_1 + e != D_2) and, for abs(e) <= abs(D_1 - D_2)/2, two-sided bounds: the absolute value of the
+  change is at least c abs(e)/(2 (D_1 - D_2)^2) and at most 2 c abs(e)/(D_1 - D_2)^2, where c = abs(D_2 (d_2 - d_1)). The time factor, incomplete repair and high-dose
+  modifications of the LQ model are not included. An axiom audit makes the build fail if any
+  theorem or definition of the ten main modules or of the witness module (excluding internal
+  names and automatically generated equation lemmas) uses an axiom other than propext,
+  Classical.choice and Quot.sound. All statements are about the mathematical model, not
+  clinical recommendations.
+type: software
+authors:
+  - family-names: Ogawa
+    given-names: Takashi
+    orcid: "https://orcid.org/0009-0001-4735-889X"
+version: 1.0.0
+doi: 10.5281/zenodo.24781626
+date-released: 2026-12-03
+license: MIT
+keywords:
+  - radiotherapy
+  - linear-quadratic model
+  - biologically effective dose
+  - EQD2
+  - fractionation
+  - Lean 4
+  - formal verification

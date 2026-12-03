@@ -1,0 +1,11 @@
+name = "lq-model-lean"
+defaultTargets = ["LQ"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LQ"
+roots = ["LQ", "LQ.Basic", "LQ.Conversion", "LQ.AlphaBeta", "LQ.AlphaBetaFit", "LQ.Cumulative", "LQ.FixedFractions", "LQ.TherapeuticRatio", "LQ.Summation", "LQ.Spatial", "LQ.Hotspot", "LQ.Axioms", "LQ.Witnesses"]
